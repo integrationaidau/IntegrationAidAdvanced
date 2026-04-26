@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IntegrationAid – Precision Tutoring for Neurodivergent Minds</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#1a2744;
+      --navy-dark:#0f172a;
+      --navy-mid:#1e2f50;
+      --teal:#4ecdc4;
+      --white:#ffffff;
+      --muted:#8da3c0;
+      --dim:#5a7294;
+      --border:rgba(78,205,196,0.15);
+    }
+    
+    body{
+      background:var(--navy-dark);
+      color:var(--white);
+      font-family:'Source Sans 3',sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* ── Apple-Style Scroll Container ── */
+    .scroll-container { perspective: 1px; }
+
+    nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 48px;height:70px;
+      background:rgba(15, 23, 42, 0.8);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:0;z-index:1000;
+    }
+
+    .logo{ font-family:'Merriweather',serif; font-size:22px; font-weight:900; text-decoration:none; color:#fff; }
+    .logo span{color:var(--teal)}
+
+    /* ── HERO SECTION ── */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 48px;
+    }
+
+    .hero-content {
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(40px, 8vw, 90px);
+      line-height: 1;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* ── THE INTERACTIVE ANIMATION AREA ── */
+    .animation-wrapper {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Concept: Visualizing the "Lightbulb Moment" */
+    .learning-visual {
+      width: 600px;
+      height: 400px;
+      position: relative;
+      opacity: 0.2;
+    }
+
+    .lightbulb {
+      position: absolute;
+      top: 20%; left: 50%;
+      transform: translateX(-50%);
+      font-size: 80px;
+      filter: drop-shadow(0 0 20px var(--teal));
+    }
+
+    /* ── SECTION STYLING ── */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 48px;
+      position: relative;
+    }
+
+    .reveal-text {
+      font-size: clamp(30px, 5vw, 50px);
+      font-family: 'Merriweather', serif;
+      color: var(--dim);
+      max-width: 800px;
+      margin-bottom: 50px;
+    }
+
+    .reveal-text span {
+      color: var(--white);
+      display: inline-block;
+    }
+
+    /* ── GRID ANIMATIONS ── */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .spec-card {
+      background: var(--navy);
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease;
+    }
+
+    /* ── PRICING FLOATING EFFECT ── */
+    .pricing-wrap {
+      display: flex;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .pricing-card {
+      background: linear-gradient(145deg, #1e2f50, #131e38);
+      padding: 60px;
+      border-radius: 30px;
+      border: 1px solid var(--teal);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      text-align: center;
+      transform: rotateX(10deg);
+    }
+
+    .price-num { font-size: 80px; color: var(--teal); font-family: 'Merriweather'; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      section { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Integration<span>Aid</span></a>
+  <a href="mailto:integration.aid.au@gmail.com" style="color:var(--teal); text-decoration:none; font-weight:600;">Contact Us</a>
+</nav>
+
+<div class="scroll-container">
+  
+  <section class="hero">
+    <div class="animation-wrapper">
+      <div class="learning-visual">
+         <div class="lightbulb">💡</div>
+         <svg class="connection-lines" viewBox="0 0 100 100" style="position:absolute; width:100%; height:100%;">
+            <path class="draw-path" d="M10,50 Q50,0 90,50" stroke="#4ecdc4" stroke-width="0.5" fill="none" />
+         </svg>
+      </div>
+    </div>
+    
+    <div class="hero-content">
+      <div class="eyebrow" style="color:var(--teal); text-transform:uppercase; letter-spacing:3px; margin-bottom:20px;">Victoria, AU</div>
+      <h1 id="hero-title">Unlock Their<br><em>Full Potential.</em></h1>
+      <p class="hero-sub" style="font-size:20px; color:var(--muted); max-width:600px; margin: 0 auto 30px;">Precision tutoring for the neurodivergent mind. Prep to Year 10.</p>
+      <div class="chips" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <span class="chip" style="border:1px solid var(--teal); padding:5px 15px; border-radius:20px; font-size:12px;">ADHD</span>
+        <span class="chip" style="border:1px solid var(--teal); padding:5px 15px; border-radius:20px; font-size:12px;">AUTISM</span>
+        <span class="chip" style="border:1px solid var(--teal); padding:5px 15px; border-radius:20px; font-size:12px;">DYSLEXIA</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="mission">
+    <p class="reveal-text">
+      We believe <span>education</span> isn't one-size-fits-all. Our tutors don't just teach; they <span>connect</span>, adapting in real-time to your child's <span>unique energy.</span>
+    </p>
+  </section>
+
+  <section id="spec">
+    <h2 style="font-size:40px; margin-bottom:40px; font-family:'Merriweather';">Expertise where it <span style="color:var(--teal)">counts.</span></h2>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <h3>Executive Function</h3>
+        <p>Helping ADHD minds organize, plan, and execute with confidence.</p>
+      </div>
+      <div class="spec-card">
+        <h3>Neuro-Affirming</h3>
+        <p>Respecting communication differences in ASD students.</p>
+      </div>
+      <div class="spec-card">
+        <h3>Alternative Paths</h3>
+        <p>Support for homeschooling and school-avoidance recovery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="pricing-wrap">
+      <div class="pricing-card">
+        <div style="text-transform:uppercase; letter-spacing:2px; font-size:12px; margin-bottom:10px;">Weekly All-Inclusive</div>
+        <div class="price-num">$50</div>
+        <p style="margin-bottom:30px; color:var(--muted);">One hour of precision support</p>
+        <ul style="text-align:left; list-style:none; margin-bottom:40px;">
+          <li style="margin-bottom:10px;">✓ Tailored Victorian Curriculum</li>
+          <li style="margin-bottom:10px;">✓ Sensory-Friendly Materials</li>
+          <li style="margin-bottom:10px;">✓ Continuous Gap Analysis</li>
+        </ul>
+        <a href="mailto:integration.aid.au@gmail.com" style="background:var(--teal); color:var(--navy-dark); padding:15px 40px; border-radius:10px; text-decoration:none; font-weight:700;">Secure a Spot</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:50px; text-align:center; border-top:1px solid var(--border);">
+    <p>© 2026 IntegrationAid AU | Serving Victoria's brightest minds.</p>
+  </footer>
+
+</div>
+
+<script>
+  // Register ScrollTrigger
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 1. Hero Title Animation
+  gsap.to("#hero-title", {
+    opacity: 1,
+    y: 0,
+    duration: 1.5,
+    ease: "power4.out"
+  });
+
+  // 2. Lightbulb "Understanding" Animation (Parallax)
+  gsap.to(".lightbulb", {
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: true
+    },
+    y: -200,
+    scale: 1.5,
+    rotation: 15,
+    opacity: 1
+  });
+
+  // 3. Text Reveal Effect (The Apple "Ghost" Text)
+  gsap.utils.toArray(".reveal-text span").forEach((span) => {
+    gsap.from(span, {
+      scrollTrigger: {
+        trigger: span,
+        start: "top 80%",
+        end: "top 50%",
+        scrub: true,
+      },
+      color: "#334155", // Dim color
+      y: 20,
+      opacity: 0.3
+    });
+  });
+
+  // 4. Staggered Card Reveal
+  gsap.from(".spec-card", {
+    scrollTrigger: {
+      trigger: ".spec-grid",
+      start: "top 70%",
+    },
+    y: 100,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: "back.out(1.7)"
+  });
+
+  // 5. Pricing Card "Float Up"
+  gsap.to(".pricing-card", {
+    scrollTrigger: {
+      trigger: "#pricing",
+      start: "top 80%",
+      end: "top 20%",
+      scrub: 1
+    },
+    rotateX: 0,
+    y: -50,
+    scale: 1.05
+  });
+
+</script>
+
+</body>
+</html>
